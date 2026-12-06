@@ -173,8 +173,8 @@ repeated work, are not kept.
 
 Known differences:
 
-- Lower-casing a final Greek sigma follows Rust's Unicode 17 character classes, which
-  differ from Node 20's at about 46 code points. It matters only for wide-format payer and
+- Lower-casing a final Greek sigma follows the character classes of the Rust standard
+  library (Unicode 18 on Rust 1.100), which differ from Node 20's at a few dozen code points. It matters only for wide-format payer and
   plan names that contain such text.
 - Upstream reports two missing columns for every code number up to the highest one in a
   CSV's row 3, so `code | 99999999` asks for 200 million errors, and with `max_errors` at

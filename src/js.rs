@@ -27,9 +27,21 @@ pub fn is_line_terminator(c: char) -> bool {
     matches!(c, '\n' | '\r' | '\u{2028}' | '\u{2029}')
 }
 
-/// Letters Node 20 does not know: its case tables are Unicode 16, Rust's std is on Unicode 17.
+/// Letters Node 20 does not know: its case tables are Unicode 16, Rust's std is on Unicode 18.
 fn newer_than_node(c: char) -> bool {
-    matches!(c, '\u{a7ce}' | '\u{a7cf}' | '\u{a7d2}' | '\u{a7d4}' | '\u{16ea0}'..='\u{16edf}')
+    matches!(
+        c,
+        '\u{a7ce}'
+            | '\u{a7cf}'
+            | '\u{a7d2}'
+            | '\u{a7d4}'
+            | '\u{a7dd}'
+            | '\u{a7e2}'
+            | '\u{ab6c}'
+            | '\u{ab6d}'
+            | '\u{16ea0}'..='\u{16edf}'
+            | '\u{1df40}'..='\u{1df95}'
+    )
 }
 
 /// `toUpperCase` / `toLocaleUpperCase`.
@@ -40,7 +52,7 @@ pub fn to_upper(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     for c in s.chars() {
         let upper = c.to_uppercase();
-        // An older letter whose capital is newer (ꟓ, ꟕ) stays as it is too.
+        // An older letter whose capital is newer (ꟓ, ꟕ, ɷ) stays as it is too.
         if newer_than_node(c) || upper.clone().any(newer_than_node) {
             out.push(c);
         } else {
@@ -51,7 +63,7 @@ pub fn to_upper(s: &str) -> String {
 }
 
 /// `toLowerCase` / `toLocaleLowerCase`, final sigma included.
-// ponytail: final sigma uses std's Unicode 17 cased and case-ignorable classes, which differ
+// ponytail: final sigma uses std's Unicode 18 cased and case-ignorable classes, which differ
 // from Node's at a few dozen code points ("ʕΣ" lowers to "ʕσ", Node says "ʕς"); carry Node's
 // classes if that ever matters
 pub fn to_lower(s: &str) -> String {
@@ -320,7 +332,7 @@ mod tests {
     #[test]
     fn whitespace_and_case() {
         let unicode = char::UNICODE_VERSION;
-        assert_eq!(unicode, (17, 0, 0), "recheck newer_than_node against Node's Unicode 16");
+        assert_eq!(unicode, (18, 0, 0), "recheck newer_than_node against Node's Unicode 16");
         let t = table();
         let trim: Vec<u64> =
             t["trim"].as_array().unwrap().iter().map(|v| v.as_u64().unwrap()).collect();
