@@ -162,11 +162,11 @@ Renaming a code is a breaking change; rewording a message is not.
 ## Compatibility
 
 The port is checked against `@cmsgov/hpt-validator` at commit
-[`4a7fede`](https://github.com/CMSgov/hpt-validator/commit/4a7fedef755d8eb45c281fdaf029a247f89c7325),
-pinned in `UPSTREAM.lock`, run on Node 20.19.4. That commit is 2.6.1 plus one later fix:
-a `license_number | [state]` value in a CSV's row 2 may be blank whatever the letter case
-of the name, where 2.6.1 allows that only for a lower-case name. For every input in the
-test suite, `Mode::Default` returns the same errors and alerts as upstream, in the same
+[`df1aa45`](https://github.com/CMSgov/hpt-validator/commit/df1aa45fe684882cad3e7d2db3fc0318e0d4df25),
+pinned in `UPSTREAM.lock`, run on Node 20.19.4. That commit is 2.6.1 plus later fixes;
+one changes a result: a `license_number | [state]` value in a CSV's row 2 may be blank
+whatever the letter case of the name, where 2.6.1 allows that only for a lower-case name.
+For every input in the test suite, `Mode::Default` returns the same errors and alerts as upstream, in the same
 order, with the same messages and properties. Upstream's quirks that show in a result are kept, and
 Extended mode adds what some of them hide; those that cannot change a result, such as
 repeated work, are not kept.
